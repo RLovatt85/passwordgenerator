@@ -1,0 +1,54 @@
+#!/bin/bash
+
+echo
+echo -n "What is your name: "
+read USER_NAME
+echo
+echo "Welcome to the Password Generator, $USER_NAME"
+echo
+sleep 1 #sleeps for x seconds
+
+# PASSWORD CREATION
+echo -n "How long do you wish your password to be? "
+read PASS_LENGTH
+sleep 1
+echo -n "How many passwords do you wish to generate? "
+read COUNT
+echo
+
+#ADDS ASCII CHARACTERS
+CHARS='A-Za-z0-9!@#$%^&*()_+=-{}[]:;<>?,./' 
+
+#GIVING THE ILLUSION OF THOUGHT
+echo "Processing..."
+sleep 1
+echo "Processing..."
+sleep 2
+echo "Generating..."
+echo
+sleep 2
+echo "Your password(s) are:"
+echo
+
+#SEEING HOW MANY PASSWORDS TO GENERATE
+for i in $(seq 1 "$COUNT"); do
+    cat /dev/urandom | tr -dc "$CHARS" | head -c "$PASS_LENGTH"
+    echo
+done
+
+#SELF DESTRCT SEQUENCE AND CLEARING THE SCREEN
+echo
+echo "These passwords will disappear in 5 seconds..."
+sleep 1
+echo "4..."
+sleep 1
+echo "3..."
+sleep 1
+echo "2..."
+sleep 1
+echo "1"
+sleep 1
+echo
+echo "Goodbye!"
+sleep 1
+clear
